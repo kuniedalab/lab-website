@@ -1,5 +1,5 @@
 ---
-title: 滝田楓佳さん、ポスター賞受賞
+title: 滝田楓佳さんがポスター賞を受賞しました
 id: takita-poster-prize
 date: 2026-12-10T14:00:00+09:00
 authors:
