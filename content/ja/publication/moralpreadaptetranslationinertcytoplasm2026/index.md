@@ -2,7 +2,7 @@
 title: "Pre-adapted translation-inert cytoplasm underlies tardigrade anhydrobiosis"
 authors:
   - Adrià Nogales Moral
-  -  Christian E. Zimmerli
+  - Christian E. Zimmerli
   - John Reinhard
   - Iskander Khusainov
   - David Hollenstein
