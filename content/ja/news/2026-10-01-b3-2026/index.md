@@ -10,3 +10,5 @@ image: null
 3年生8名が早期配属されました。
 
 どうぞよろしくお願い致します！
+
+[https://kuniedalab.org/ja/member/](https://kuniedalab.org/ja/member/)
