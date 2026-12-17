@@ -151,7 +151,7 @@ collections:
         media_folder: ""   # ← _index.mdと同じフォルダに保存
         public_folder: ""
         choose_url: false
-        hint: "ファイル名は必ず avatar.jpg または avatar.png にしてください"
+        hint: "ファイル名は必ず avatar.jpg にしてください"
       - label: "所属機関"
         name: "organizations"
         widget: "list"
@@ -224,7 +224,7 @@ collections:
         media_folder: ""   # ← _index.mdと同じフォルダに保存
         public_folder: ""
         choose_url: false
-        hint: "File name must be avatar.jpg or avatar.png"
+        hint: "File name must be avatar.jpg"
       - label: "Institutional affiliation"
         name: "organizations"
         widget: "list"
