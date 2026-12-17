@@ -80,4 +80,55 @@ sections:
             </div>
           </div>
         </div>
+        <div class="row justify-content-center people-widget">
+          <div class="col-12 col-sm-auto people-person">
+            <div class="portrait-title">
+              <h2 class="undergrad-name">Keita Kawabata</h2>
+              <h3>Junior</h3>
+            </div>
+          </div>
+          <div class="col-12 col-sm-auto people-person">
+            <div class="portrait-title">
+              <h2 class="undergrad-name">Haruka Shigeyasu</h2>
+              <h3>Junior</h3>
+            </div>
+          </div>
+          <div class="col-12 col-sm-auto people-person">
+            <div class="portrait-title">
+              <h2 class="undergrad-name">Shuta Chikumoto</h2>
+              <h3>Junior</h3>
+           </div>
+          </div>
+          <div class="col-12 col-sm-auto people-person">
+            <div class="portrait-title">
+              <h2 class="undergrad-name">Shino Narita</h2>
+              <h3>Junior</h3>
+            </div>
+          </div>
+          <div class="col-12 col-sm-auto people-person">
+            <div class="portrait-title">
+              <h2 class="undergrad-name">Daiki Hayakawa</h2>
+              <h3>Junior</h3>
+            </div>
+          </div>
+          <div class="col-12 col-sm-auto people-person">
+            <div class="portrait-title">
+              <h2 class="undergrad-name">Sakura Fujii</h2>
+              <h3>Junior</h3>
+            </div>
+          </div>
+          <div class="col-12 col-sm-auto people-person">
+            <div class="portrait-title">
+              <h2 class="undergrad-name">Saho Fujii</h2>
+              <h3>Junior</h3>
+            </div>
+          </div>
+          <div class="col-12 col-sm-auto people-person">
+            <div class="portrait-title">
+              <h2 class="undergrad-name">Sarina Mino</h2>
+              <h3>Junior</h3>
+            </div>
+          </div>
+        </div>
+
 ---
