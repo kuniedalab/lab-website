@@ -535,3 +535,11 @@ html[lang="en"] .i18n-dropdown .nav-link::before {
     max-height: 28px;
   }
 }
+
+/* スマホのトップ大見出し: 文節の区切りで改行できる大きさにする */
+@media (max-width: 575.98px) {
+  .wg-hero .hero-title {
+    font-size: clamp(1.4rem, 7.5vw, 2rem) !important;
+  }
+}
+
