@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 重安　陽香
+title: 重安 陽香
 name: Haruka Shigeyasu
 weight: 320
 avatar: avatar.jpg

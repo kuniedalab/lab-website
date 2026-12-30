@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 美濃　沙梨奈
+title: 美濃 沙梨奈
 name: Sarina Mino
 weight: 380
 avatar: avatar.jpg

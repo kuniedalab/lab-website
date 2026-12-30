@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 川端　敬汰
+title: 川端 敬汰
 name: Keita Kawabata
 weight: 310
 avatar: avatar.jpg

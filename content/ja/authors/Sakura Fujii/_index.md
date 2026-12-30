@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 藤井　咲楽
+title: 藤井 咲楽
 name: Sakura Fujii
 weight: 360
 avatar: avatar.jpg

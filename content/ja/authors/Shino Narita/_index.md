@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 成田　梓乃
+title: 成田 梓乃
 name: Shino Narita
 weight: 340
 avatar: avatar.jpg

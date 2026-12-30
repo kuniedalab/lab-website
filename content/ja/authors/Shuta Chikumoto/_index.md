@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 築本　秀舵
+title: 築本 秀舵
 name: Shuta Chikumoto
 weight: 330
 avatar: avatar.jpg

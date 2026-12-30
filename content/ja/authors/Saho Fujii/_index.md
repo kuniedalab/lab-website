@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 藤井　咲穂
+title: 藤井 咲穂
 name: Saho Fujii
 weight: 370
 avatar: avatar.jpg

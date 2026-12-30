@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 早川　大樹
+title: 早川 大樹
 name: Daiki Hayakawa
 weight: 350
 avatar: avatar.jpg
