@@ -528,11 +528,15 @@ html[lang="en"] .i18n-dropdown .nav-link::before {
 /* スマホで研究室名が右のアイコンに重ならないようにする */
 @media (max-width: 575.98px) {
   .navbar .navbar-brand {
-    font-size: clamp(0.75rem, 3.6vw, 0.95rem) !important;
+    font-size: clamp(0.8rem, 4.1vw, 1.15rem) !important;
     white-space: nowrap;
+    // 中央寄せをやめて左に寄せ、文字の幅を確保する
+    margin: 0 auto 0 2.25rem !important; // 左端のメニューボタンを避ける
+    padding-right: 0;
   }
   .navbar .navbar-brand img {
-    max-height: 28px;
+    max-height: 26px;
+    margin-right: 0.25rem;
   }
 }
 
