@@ -524,3 +524,14 @@ html[lang="en"] .i18n-dropdown .nav-link::before {
     }
   }
 }
+
+/* スマホで研究室名が右のアイコンに重ならないようにする */
+@media (max-width: 575.98px) {
+  .navbar .navbar-brand {
+    font-size: clamp(0.75rem, 3.6vw, 0.95rem) !important;
+    white-space: nowrap;
+  }
+  .navbar .navbar-brand img {
+    max-height: 28px;
+  }
+}
