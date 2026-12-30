@@ -1,0 +1,16 @@
+{{ $item := .item }}
+{{ $summary := $item.Params.summary | default $item.Summary | markdownify | plainify | htmlUnescape | chomp }}
+{{ $image := partial "blox-core/functions/get_featured_image.html" $item }}
+<div class="news-row">
+  <time class="news-row-date" datetime="{{ $item.Date.Format "2006-01-02" }}">{{ $item.Date.Format "2006.01.02" }}</time>
+  <div class="news-row-body">
+    <a class="news-row-title" href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+    {{ with $summary }}<p class="news-row-summary">{{ . | truncate 200 }}</p>{{ end }}
+  </div>
+  {{ with $image }}
+    {{ $thumb := .Fill "240x160 Smart" }}
+    <a class="news-row-image" href="{{ $item.RelPermalink }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ $thumb.RelPermalink }}" width="120" height="80" alt="" loading="lazy">
+    </a>
+  {{ end }}
+</div>

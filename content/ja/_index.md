@@ -72,7 +72,7 @@ sections:
       title: Latest News
       subtitle:
       text:
-      count: 3
+      count: 5
       filters:
         author: ''
         category: ''
@@ -83,7 +83,7 @@ sections:
       order: desc
       page_type: news
     design:
-      view: card
+      view: newsrow
       columns: '1'
       spacing:
         padding: ["20px", "0", "50px", "0"]

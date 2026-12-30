@@ -43,7 +43,7 @@ sections:
       order: desc
       page_type: news
     design:
-      view: card
+      view: newsrow
       columns: '1'
   
 #  - block: markdown

@@ -547,3 +547,66 @@ html[lang="en"] .i18n-dropdown .nav-link::before {
   }
 }
 
+
+
+/* ==========================================================================
+   トップページの Latest News
+   ========================================================================== */
+.news-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  text-align: left;
+  line-height: 1.5;
+
+  .news-row-date {
+    flex: 0 0 6.2em;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .news-row-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .news-row-title {
+    font-weight: 700;
+  }
+  .news-row-summary {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
+    // 2行を超える分は「…」にする
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .news-row-image {
+    flex: 0 0 120px;
+    img {
+      width: 120px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .news-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 0.75rem;
+
+    .news-row-date { grid-column: 1 / -1; font-size: 0.8rem; }
+    .news-row-body { grid-column: 1; }
+    .news-row-image {
+      grid-column: 2;
+      img { width: 84px; height: 56px; }
+    }
+  }
+}
