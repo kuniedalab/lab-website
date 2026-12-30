@@ -19,6 +19,7 @@
 
   {{ range $years }}
   <section class="pub-year">
+    <div class="pub-year-label">{{ .Key }}</div>
     {{ range $index, $item := .Pages.ByDate.Reverse }}
     <div class="pub-entry" data-type="{{ range $item.Params.publication_types }}|{{ . | urlize }}{{ end }}|">
       {{ partial "functions/render_view" (dict "page" $ "item" $item "view" "citation" "index" $index) }}
