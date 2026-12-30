@@ -76,7 +76,7 @@ sections:
           - publication
         #publication_type: 'article'
     design:
-      view: citation
+      view: pubrow
       columns: '1'
 
   - block: markdown

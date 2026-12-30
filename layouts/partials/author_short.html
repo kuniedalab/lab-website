@@ -1,0 +1,19 @@
+{{- /* "Takekazu Kunieda" -> "Kunieda T" */ -}}
+{{- $full := . -}}
+{{- $result := $full -}}
+{{- if not (in $full "Consortium") -}}
+  {{- $family := index (last 1 (split $full " ")) 0 -}}
+  {{- /* 姓が2語以上の人は、ここに追加する */ -}}
+  {{- range slice "Nogales Moral" "Le Goff" -}}
+    {{- if strings.HasSuffix $full (printf " %s" .) -}}{{- $family = . -}}{{- end -}}
+  {{- end -}}
+  {{- $given := strings.TrimSuffix (printf " %s" $family) $full -}}
+  {{- if ne $given $full -}}
+    {{- $initials := "" -}}
+    {{- range split (replace $given "-" " ") " " -}}
+      {{- $initials = printf "%s%s" $initials (upper (substr . 0 1)) -}}
+    {{- end -}}
+    {{- $result = printf "%s %s" $family $initials -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}
