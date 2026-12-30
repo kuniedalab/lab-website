@@ -1,0 +1,54 @@
+{{- define "main" -}}
+
+{{ partial "page_header.html" . }}
+
+{{ $years := .Pages.GroupByDate "2006" "desc" }}
+
+<div class="universal-wrapper pub-by-year">
+  {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
+
+  <div class="pub-tools">
+    <input type="search" id="pub-search" class="form-control form-control-sm" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
+    <select id="pub-type" class="form-control form-control-sm">
+      <option value="">{{ i18n "publication_type" }}</option>
+      {{ range $key, $v := site.Taxonomies.publication_types }}
+      <option value="{{ $key }}">{{ i18n (printf "pub_%s" (strings.Replace $key "-" "_")) | default (strings.Title $key) }}</option>
+      {{ end }}
+    </select>
+  </div>
+
+  {{ range $years }}
+  <section class="pub-year">
+    {{ range $index, $item := .Pages.ByDate.Reverse }}
+    <div class="pub-entry" data-type="{{ range $item.Params.publication_types }}|{{ . | urlize }}{{ end }}|">
+      {{ partial "functions/render_view" (dict "page" $ "item" $item "view" "citation" "index" $index) }}
+    </div>
+    {{ end }}
+  </section>
+  {{ end }}
+</div>
+
+<script>
+  (function () {
+    var search = document.getElementById("pub-search");
+    var type = document.getElementById("pub-type");
+    function filter() {
+      var q = search.value.trim().toLowerCase();
+      var t = type.value;
+      document.querySelectorAll(".pub-year").forEach(function (year) {
+        var shown = 0;
+        year.querySelectorAll(".pub-entry").forEach(function (e) {
+          var ok = (!q || e.textContent.toLowerCase().indexOf(q) >= 0) &&
+                   (!t || e.dataset.type.indexOf("|" + t + "|") >= 0);
+          e.hidden = !ok;
+          if (ok) shown++;
+        });
+        year.hidden = shown === 0;
+      });
+    }
+    search.addEventListener("input", filter);
+    type.addEventListener("change", filter);
+  })();
+</script>
+
+{{- end -}}
