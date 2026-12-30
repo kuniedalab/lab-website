@@ -3,53 +3,37 @@
 {{ partial "page_header.html" . }}
 
 {{ $years := .Pages.GroupByDate "2006" "desc" }}
+{{/* 論文番号: 一番古い論文が 1 */}}
+{{ $num := len .Pages }}
 
 <div class="universal-wrapper pub-by-year">
   {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
-
-  <div class="pub-tools">
-    <input type="search" id="pub-search" class="form-control form-control-sm" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
-    <select id="pub-type" class="form-control form-control-sm">
-      <option value="">{{ i18n "publication_type" }}</option>
-      {{ range $key, $v := site.Taxonomies.publication_types }}
-      <option value="{{ $key }}">{{ i18n (printf "pub_%s" (strings.Replace $key "-" "_")) | default (strings.Title $key) }}</option>
-      {{ end }}
-    </select>
-  </div>
 
   {{ range $years }}
   <section class="pub-year">
     <div class="pub-year-label">{{ .Key }}</div>
     {{ range $index, $item := .Pages.ByDate.Reverse }}
-    <div class="pub-entry" data-type="{{ range $item.Params.publication_types }}|{{ . | urlize }}{{ end }}|">
-      {{ partial "functions/render_view" (dict "page" $ "item" $item "view" "citation" "index" $index) }}
+    <div class="pub-entry">
+      <div class="pub-item">
+        <span class="pub-num">{{ $num }}.</span>
+        <div>
+          <a class="pub-item-title" href="{{ partial "pub_url" $item }}"{{ if $item.Params.doi }} target="_blank" rel="noopener"{{ end }}>{{ $item.Title }}</a>
+          <div class="pub-item-authors">
+            {{- range $i, $a := $item.GetTerms "authors" -}}
+              {{- if $i }}, {{ end -}}
+              <a href="{{ $a.RelPermalink }}"{{ if $a.Params.highlight_name }} class="author-highlighted"{{ end }}>{{ $a.Params.name | default $a.LinkTitle }}</a>
+            {{- end -}}
+          </div>
+          <div class="pub-item-meta">
+            {{ with $item.Params.publication }}<span class="pub-item-journal">{{ . | markdownify }}</span>{{ end }}
+          </div>
+        </div>
+      </div>
+      {{ $num = sub $num 1 }}
     </div>
     {{ end }}
   </section>
   {{ end }}
 </div>
-
-<script>
-  (function () {
-    var search = document.getElementById("pub-search");
-    var type = document.getElementById("pub-type");
-    function filter() {
-      var q = search.value.trim().toLowerCase();
-      var t = type.value;
-      document.querySelectorAll(".pub-year").forEach(function (year) {
-        var shown = 0;
-        year.querySelectorAll(".pub-entry").forEach(function (e) {
-          var ok = (!q || e.textContent.toLowerCase().indexOf(q) >= 0) &&
-                   (!t || e.dataset.type.indexOf("|" + t + "|") >= 0);
-          e.hidden = !ok;
-          if (ok) shown++;
-        });
-        year.hidden = shown === 0;
-      });
-    }
-    search.addEventListener("input", filter);
-    type.addEventListener("change", filter);
-  })();
-</script>
 
 {{- end -}}

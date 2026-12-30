@@ -319,23 +319,10 @@ html[lang="en"] .i18n-dropdown .nav-link::before {
    論文一覧ページ（コンパクト表示）
    ========================================================================== */
 .pub-by-year {
-  .pub-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    > * { width: auto; }
-  }
   // 年の変わり目は細い線だけ入れる
   .pub-year {
     border-top: 1px solid rgba(128, 128, 128, 0.35);
     padding-top: 0.6rem;
-  }
-  // 一覧の文字は Source Serif 4（日本語は明朝体になる）
-  .pub-list-item,
-  .pub-list-item *:not(.fas):not(.fab):not(.far) {
-    font-family: "Source Serif 4", Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
-    letter-spacing: 0;
   }
   .pub-year-label {
     font-size: 1rem;
@@ -346,27 +333,37 @@ html[lang="en"] .i18n-dropdown .nav-link::before {
   .dark & .pub-year-label {
     color: #bbdefb;
   }
-  .pub-list-item {
+  .pub-item {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
     font-size: 0.9rem;
     line-height: 1.45;
-    margin-bottom: 0.55rem !important;
-    padding-left: 2.2em;
+    font-family: "Source Serif 4", Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
+    letter-spacing: 0;
   }
-  .pub-list-item::before {
-    position: absolute;
-    left: 0;
+  .pub-num {
+    flex: 0 0 2em;
+    text-align: right;
+    opacity: 0.6;
   }
-  .pub-icon { display: none; }
-  .article-metadata { font-size: inherit; }
-  .pub-list-item p {
-    display: inline;
-    margin: 0;
+  .pub-item-authors,
+  .pub-item-journal {
+    font-size: 0.8rem;
   }
-  .pub-list-item .btn {
-    font-size: 0.7rem;
-    line-height: 1.2;
-    padding: 0.05rem 0.4rem;
-    margin: 0 0 0 0.3rem;
+  .pub-item-journal {
+    opacity: 0.7;
+    margin-right: 0.5rem;
+  }
+  .pub-item-authors {
+    opacity: 0.85;
+
+    a { color: inherit; }
+    a:hover { color: #1565c0; }
+    .author-highlighted { font-weight: 700; }
+  }
+  .dark & .pub-item-authors a:hover {
+    color: #bbdefb;
   }
 }
 
@@ -525,11 +522,5 @@ html[lang="en"] .i18n-dropdown .nav-link::before {
     .author-highlighted {
       font-weight: 700;
     }
-  }
-  .pub-row-doi {
-    font-size: 0.7rem;
-    line-height: 1.2;
-    padding: 0.05rem 0.4rem;
-    margin: 0;
   }
 }

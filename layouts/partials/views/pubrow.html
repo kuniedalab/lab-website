@@ -2,7 +2,7 @@
 <div class="pub-row">
   <span class="pub-row-year">{{ $item.Date.Format "2006" }}</span>
   <div>
-    <a class="pub-row-title" href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+    <a class="pub-row-title" href="{{ partial "pub_url" $item }}"{{ if $item.Params.doi }} target="_blank" rel="noopener"{{ end }}>{{ $item.Title }}</a>
     <div class="pub-row-authors">
       {{- range $i, $a := $item.GetTerms "authors" -}}
         {{- if $i }}, {{ end -}}
@@ -11,7 +11,6 @@
     </div>
     <div class="pub-row-meta">
       {{ with $item.Params.publication }}<span class="pub-row-journal">{{ . | markdownify }}</span>{{ end }}
-      {{ with $item.Params.doi }}<a class="btn btn-outline-primary btn-sm pub-row-doi" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">DOI</a>{{ end }}
     </div>
   </div>
 </div>

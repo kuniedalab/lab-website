@@ -1,0 +1,4 @@
+{{- /* 論文タイトルのリンク先: DOI があれば DOI、なければサイト内の詳細ページ */ -}}
+{{- $url := .RelPermalink -}}
+{{- with .Params.doi -}}{{- $url = printf "https://doi.org/%s" . -}}{{- end -}}
+{{- return $url -}}
