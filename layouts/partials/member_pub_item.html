@@ -1,0 +1,7 @@
+<li class="work-pub">
+  <span class="work-date">{{ .Date.Format "2006" }}</span>
+  <span>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Params.publication }}<span class="work-journal">{{ . | markdownify }}</span>{{ end }}
+  </span>
+</li>

@@ -1,0 +1,60 @@
+{{- define "main" -}}
+
+{{/* Author profile page. */}}
+
+{{/* If an account has not been created for this user, just display their name as the title. */}}
+{{ if not .File }}
+<div class="universal-wrapper pt-3">
+  <h1>{{ .Title }}</h1>
+</div>
+{{ end }}
+
+<section id="profile-page" class="pt-5">
+  <div class="container">
+    {{/* Show the About block if an account exists for this user. */}}
+    {{/* TODO: remove dependency on v1 blocks. Either migrate to v2 blocks(?) or directly implement layout here. */}}
+    {{ if .File }}
+      {{ $widget := "blocks/v1/about.html" }}
+      {{ $username := (path.Base .File.Dir) }}{{/* Alternatively, use `index .Params.authors 0` */}}
+      {{ $params := dict "wcPage" $ "wcBlock" . "author" $username }}
+      {{ partial $widget $params }}
+    {{end}}
+
+    {{ $query := where .Pages ".IsNode" false }}
+    {{ $pubs := where $query "Type" "publication" }}
+    {{ $news := where $query "Type" "!=" "publication" }}
+    {{ $ja := eq site.Language.Lang "ja" }}
+
+    <div class="member-works">
+      {{ with $news }}
+      {{ $list := .ByDate.Reverse }}
+      <h3>{{ cond $ja "ニュース" "News" }}</h3>
+      <ul>
+        {{ range first 5 $list }}{{ partial "member_news_item" . }}{{ end }}
+      </ul>
+      {{ if gt (len $list) 5 }}
+      <details>
+        <summary>{{ cond $ja "すべて表示" "Show all" }} ({{ len $list }})</summary>
+        <ul>{{ range after 5 $list }}{{ partial "member_news_item" . }}{{ end }}</ul>
+      </details>
+      {{ end }}
+      {{ end }}
+
+      {{ with $pubs }}
+      {{ $list := .ByDate.Reverse }}
+      <h3>{{ cond $ja "論文" "Publications" }}</h3>
+      <ul>
+        {{ range first 5 $list }}{{ partial "member_pub_item" . }}{{ end }}
+      </ul>
+      {{ if gt (len $list) 5 }}
+      <details>
+        <summary>{{ cond $ja "すべて表示" "Show all" }} ({{ len $list }})</summary>
+        <ul>{{ range after 5 $list }}{{ partial "member_pub_item" . }}{{ end }}</ul>
+      </details>
+      {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{- end -}}
