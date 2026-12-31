@@ -2,6 +2,6 @@
   <span class="work-date">{{ .Date.Format "2006" }}</span>
   <span>
     <a href="{{ partial "pub_url" . }}"{{ if .Params.doi }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}</a>
-    {{ with .Params.publication }}<span class="work-journal">{{ . | markdownify }}</span>{{ end }}
+    {{ with .Params.publication }}<span class="work-journal">{{ partial "pub_journal.html" . | markdownify }}</span>{{ end }}
   </span>
 </li>

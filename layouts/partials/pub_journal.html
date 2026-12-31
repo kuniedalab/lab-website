@@ -1,0 +1,9 @@
+{{- /* publication の *雑誌名* を data/journal_abbr.yaml の略称に置き換えて返す */ -}}
+{{- $pub := . -}}
+{{- with findRESubmatch `^\*([^*]+)\*` $pub 1 -}}
+  {{- $name := index . 0 1 -}}
+  {{- with index (site.Data.journal_abbr | default dict) (lower $name) -}}
+    {{- $pub = replace $pub (printf "*%s*" $name) (printf "*%s*" .) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pub -}}

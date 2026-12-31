@@ -25,7 +25,7 @@
             {{- end -}}
           </div>
           <div class="pub-item-meta">
-            {{ with $item.Params.publication }}<span class="pub-item-journal">{{ . | markdownify }}</span>{{ end }}
+            {{ with $item.Params.publication }}<span class="pub-item-journal">{{ partial "pub_journal.html" . | markdownify }}</span>{{ end }}
           </div>
         </div>
       </div>
