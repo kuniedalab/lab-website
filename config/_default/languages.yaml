@@ -45,11 +45,6 @@ ja:
       date_format: '2006年01月02日'
       time_format: '15:04'
       address_format: ja-jp
-  params:
-    locale:
-      date_format: '2006年01月02日'
-      time_format: '15:04'
-      address_format: ja-jp
     marketing:
       seo:
         description: '國枝研究室（生体情報学II）。クマムシなどの極限環境耐性のしくみと、そのバイオテクノロジーへの応用を研究しています。'
