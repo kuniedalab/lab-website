@@ -15,7 +15,7 @@ authors:
   - Khanh Huy Bui
   - Martin Beck
   - Alwin Köhler
-date: 2026-12-02
+date: 2027-01-07
 publication_types:
   - "extreme-biology"
 publication: "*Nature*, Online ahead of print."
