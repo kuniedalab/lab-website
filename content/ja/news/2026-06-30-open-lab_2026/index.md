@@ -6,7 +6,7 @@ authors:
   - 宮﨑 由衣
 image:
   focal_point: Center
-  filename: オープンラボ_クマムシ-ワムシ見学.png
+  filename: オープンラボ_クマムシ-ワムシ見学.jpg
 ---
 2026年6月29日、30日にオープンラボを開催いたしました。
 
