@@ -528,18 +528,19 @@ html[lang="en"] .i18n-dropdown .nav-link::before {
 /* スマホで研究室名が右のアイコンに重ならないようにする */
 @media (max-width: 575.98px) {
   .navbar .navbar-brand {
-    font-size: clamp(0.8rem, 4.1vw, 1.15rem) !important;
+    font-size: clamp(0.9rem, 4.7vw, 1.2rem) !important;
     white-space: nowrap;
     // 中央寄せをやめて左に寄せ、文字の幅を確保する
     margin: 0 auto 0 2.25rem !important; // 左端のメニューボタンを避ける
     padding-right: 0;
   }
-  .navbar .navbar-brand img {
-    max-height: 26px;
-    margin-right: 0.25rem;
+  // ロゴは文字の大きさに合わせる
+  .navbar .navbar-brand::before {
+    width: 30px;
+    height: 30px;
+    margin-right: 6px;
   }
 }
-
 /* スマホのトップ大見出し: 文節の区切りで改行できる大きさにする */
 @media (max-width: 575.98px) {
   .wg-hero .hero-title {
