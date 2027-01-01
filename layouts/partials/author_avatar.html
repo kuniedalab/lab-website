@@ -1,0 +1,15 @@
+{{- /* メンバーの写真を返す。
+       1. _index.md の avatar: に記録されたファイル (CMS で選んだ写真)
+       2. なければ、名前に avatar を含む画像 */ -}}
+{{- $images := .Resources.ByType "image" -}}
+{{- $avatar := false -}}
+{{- with .Params.avatar -}}
+  {{- $name := lower (path.Base .) -}}
+  {{- range $images -}}
+    {{- if eq (lower (path.Base .Name)) $name -}}{{- $avatar = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $avatar -}}
+  {{- with $images.GetMatch "*avatar*" -}}{{- $avatar = . -}}{{- end -}}
+{{- end -}}
+{{- return $avatar -}}

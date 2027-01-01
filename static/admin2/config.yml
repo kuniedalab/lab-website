@@ -38,7 +38,7 @@ collections:
             media_folder: ""              # ← 空にすると記事フォルダ内に画像保存
             public_folder: ""             # ← 同上
             choose_url: false
-            hint: "ファイル名はfeatured.jpgにしてください"
+            hint: "ファイル名はfeatured.jpgにしてください。サイズは横幅 2000px 程度までを推奨します。"
           - label: "焦点位置"
             name: "focal_point"
             widget: "select"
@@ -140,10 +140,10 @@ collections:
         multiple: true
         min: 1
         max: 1
-        options: ["スタッフ","研究員","大学院生","学部生","学部生（早期配属）"]
+        options: ["スタッフ","研究員","大学院生","学部生","学部生（早期配属）","卒業生"]
         hint: "表示順は下記で、スタッフは10-30、研究員は40-50、大学院生は100-190など、数値で指定してください"
       - {label: "表示順（スタッフ 10-30; 研究員 40-50; 大学院生 100-190; 学部生 200-290; 学部生（早期配属） 300-390）", name: "weight", widget: "number", required: false}
-      - {label: "自己紹介（短）", name: "bio", widget: "text", required: false}
+      - {label: "自己紹介（短）ニュースの署名欄に表示されます。", name: "bio", widget: "text", required: false}
       - label: "アバター(Avatar)画像"
         name: "avatar"
         widget: "image"
@@ -151,7 +151,7 @@ collections:
         media_folder: ""   # ← _index.mdと同じフォルダに保存
         public_folder: ""
         choose_url: false
-        hint: "ファイル名は必ず avatar.jpg にしてください"
+        hint: "古いファイルは残ります。削除したい場合はGitHub上で削除してください。"
       - label: "所属機関"
         name: "organizations"
         widget: "list"
@@ -213,7 +213,7 @@ collections:
         multiple: true
         min: 1
         max: 1
-        options: ["Staffs","Researchers","Grad Students"]
+        options: ["Staffs","Researchers","Grad Students", "Undergrads", "Alumni"]
         hint: "Display order is as follows: Staff 10-30, Researchers 40-50, Graduate Students 100-130, etc."
       - {label: "Display Order (Staff 10-30; Researchers 40-50; Graduate Students 100-130;)", name: "weight", widget: "number", required: false}
       - {label: "Bio", name: "bio", widget: "text", required: false}
