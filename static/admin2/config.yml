@@ -38,7 +38,7 @@ collections:
             media_folder: ""              # ← 空にすると記事フォルダ内に画像保存
             public_folder: ""             # ← 同上
             choose_url: false
-            hint: "ファイル名はfeatured.jpgにしてください。サイズは横幅 2000px 程度までを推奨します。"
+            hint: "画像のサイズは横幅 2000px 程度までを推奨します。"
           - label: "焦点位置"
             name: "focal_point"
             widget: "select"
@@ -94,7 +94,7 @@ collections:
             media_folder: ""              # ← 空にすると記事フォルダ内に画像保存
             public_folder: ""             # ← 同上
             choose_url: false
-            hint: "Filename should be 'featured.jpg'."
+            hint: "Recommended size is 2000px wide."
           - label: "Focal Point"
             name: "focal_point"
             widget: "select"
@@ -224,7 +224,7 @@ collections:
         media_folder: ""   # ← _index.mdと同じフォルダに保存
         public_folder: ""
         choose_url: false
-        hint: "File name must be avatar.jpg"
+        hint: "Old files will remain. If you want to delete them, please delete them on GitHub."
       - label: "Institutional affiliation"
         name: "organizations"
         widget: "list"
