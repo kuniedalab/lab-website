@@ -39,6 +39,15 @@ collections:
             public_folder: ""             # ← 同上
             choose_url: false
             hint: "画像のサイズは横幅 2000px 程度までを推奨します。"
+            media_libraries:
+              default:
+                config:
+                  transformations:
+                    raster_image:
+                      format: webp
+                      quality: 85
+                      width: 2000
+                      height: 2000
           - label: "焦点位置"
             name: "focal_point"
             widget: "select"
@@ -95,6 +104,15 @@ collections:
             public_folder: ""             # ← 同上
             choose_url: false
             hint: "Recommended size is 2000px wide."
+            media_libraries:
+              default:
+                config:
+                  transformations:
+                    raster_image:
+                      format: webp
+                      quality: 85
+                      width: 2000
+                      height: 2000
           - label: "Focal Point"
             name: "focal_point"
             widget: "select"
